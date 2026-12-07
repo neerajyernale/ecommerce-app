@@ -77,6 +77,11 @@ export class Dashboard implements OnInit {
     try {
       const url = new URL(image, environment.Base_url);
 
+      // The API's legacy img5a/img6a Flixcart hosts reject HTTPS requests.
+      if (/^img\d+a\.flixcart\.com$/i.test(url.hostname)) {
+        url.hostname = 'rukminim1.flixcart.com';
+      }
+
       if (url.protocol === 'http:') {
         url.protocol = 'https:';
       }
