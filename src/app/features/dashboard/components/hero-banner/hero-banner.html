@@ -122,10 +122,7 @@
 
               {{ item.buttonText }}
 
-              <lucide-icon
-                [img]="ArrowIcon"
-                [size]="18"
-              />
+              <svg lucideArrowRight [size]="18"></svg>
 
             </button>
 
@@ -154,10 +151,7 @@
 
         (click)="previous()">
 
-        <lucide-icon
-          [img]="PreviousIcon"
-          [size]="24"
-        />
+        <svg lucideChevronLeft [size]="24"></svg>
 
       </button>
 
@@ -175,10 +169,7 @@
 
         (click)="next()">
 
-        <lucide-icon
-          [img]="NextIcon"
-          [size]="24"
-        />
+        <svg lucideChevronRight [size]="24"></svg>
 
       </button>
 
@@ -247,15 +238,11 @@
 
             (click)="togglePause()">
 
-            <lucide-icon
-
-              [img]="
-                isPaused() ? PlayIcon : PauseIcon
-              "
-
-              [size]="16"
-
-            />
+            @if (isPaused()) {
+              <svg lucidePlay [size]="16"></svg>
+            } @else {
+              <svg lucidePause [size]="16"></svg>
+            }
 
           </button>
 

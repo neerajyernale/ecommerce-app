@@ -15,13 +15,12 @@ import {
 import { NgOptimizedImage } from '@angular/common';
 
 import {
-  LucideAngularModule,
-  ChevronLeft,
-  ChevronRight,
-  Pause,
-  Play,
-  ArrowRight
-} from 'lucide-angular';
+  LucideArrowRight,
+  LucideChevronLeft,
+  LucideChevronRight,
+  LucidePause,
+  LucidePlay
+} from '@lucide/angular';
 
 import { HeroSlide } from
   '../../models/hero-slide.model';
@@ -31,7 +30,11 @@ import { HeroSlide } from
 
   imports: [
     NgOptimizedImage,
-    LucideAngularModule
+    LucideArrowRight,
+    LucideChevronLeft,
+    LucideChevronRight,
+    LucidePause,
+    LucidePlay
   ],
 
   templateUrl: './hero-banner.html',
@@ -57,17 +60,6 @@ export class HeroBanner {
 
 
   
-
-  readonly PreviousIcon = ChevronLeft;
-
-  readonly NextIcon = ChevronRight;
-
-  readonly PauseIcon = Pause;
-
-  readonly PlayIcon = Play;
-
-  readonly ArrowIcon = ArrowRight;
-
 
   
   readonly activeIndex = linkedSignal(() => {
