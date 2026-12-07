@@ -1,0 +1,285 @@
+<section
+  #carouselContainer
+
+  aria-label="Featured furniture collections"
+  aria-roledescription="carousel"
+
+  class="relative mx-auto max-w-store
+         overflow-hidden bg-soft"
+
+  (mouseenter)="isHovered.set(true)"
+  (mouseleave)="isHovered.set(false)"
+  (focusin)="hasFocus.set(true)"
+  (focusout)="onFocusOut($event)"
+  (keydown)="onKeyDown($event)">
+
+  @if (activeSlide(); as slide) {
+
+   
+    @for (item of [slide]; track item.id) {
+
+      <div
+        class="hero-slide relative isolate
+               min-h-[560px] overflow-hidden
+               md:min-h-[500px]
+               lg:min-h-[620px]"
+
+        role="group"
+        aria-roledescription="slide"
+
+        [attr.aria-label]="
+          (activeIndex() + 1) + ' of ' + totalSlides()
+        ">
+
+      
+        <picture>
+
+          <source
+            media="(max-width: 767px)"
+            [attr.srcset]="item.mobileImage"
+          />
+
+          <img
+            [ngSrc]="item.desktopImage"
+            [alt]="item.imageAlt"
+            fill
+            sizes="100vw"
+            [priority]="activeIndex() === 0"
+            class="object-cover object-center"
+          />
+
+        </picture>
+
+
+       
+        <div
+          class="absolute inset-0
+                 bg-linear-to-r
+                 from-black/75
+                 via-black/40
+                 to-black/10"
+
+          aria-hidden="true">
+
+        </div>
+
+
+
+        <div
+          class="relative z-10 flex
+                 min-h-[560px] items-center
+                 px-6 py-20
+                 md:min-h-[500px]
+                 md:px-16
+                 lg:min-h-[620px]
+                 lg:px-24">
+
+          <div class="max-w-xl text-white">
+
+            <!-- Promotional subtitle -->
+            <p
+              class="mb-5 text-xs font-semibold
+                     tracking-[0.25em]
+                     uppercase md:text-sm">
+
+              {{ item.subtitle }}
+
+            </p>
+
+
+            <h1
+              class="text-4xl leading-tight
+                     font-semibold tracking-tight
+                     sm:text-5xl lg:text-7xl">
+
+              {{ item.title }}
+
+            </h1>
+
+
+            <p
+              class="mt-6 max-w-md text-sm
+                     leading-relaxed text-white/90
+                     md:text-lg">
+
+              {{ item.description }}
+
+            </p>
+
+
+   
+            <button
+              type="button"
+
+              class="mt-8 inline-flex items-center
+                     gap-3 rounded-sm bg-white
+                     px-7 py-4 text-sm font-semibold
+                     text-brand transition-colors
+                     hover:bg-brand hover:text-white
+                     focus-visible:outline-white"
+
+              (click)="exploreCollection()">
+
+              {{ item.buttonText }}
+
+              <lucide-icon
+                [img]="ArrowIcon"
+                [size]="18"
+              />
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+
+    @if (totalSlides() > 1) {
+
+
+      <button
+        type="button"
+        aria-label="Previous slide"
+
+        class="absolute top-1/2 left-3 z-20
+               hidden size-11 -translate-y-1/2
+               place-items-center rounded-full
+               bg-white/90 text-brand
+               transition-colors hover:bg-white
+               md:grid"
+
+        (click)="previous()">
+
+        <lucide-icon
+          [img]="PreviousIcon"
+          [size]="24"
+        />
+
+      </button>
+
+
+      <button
+        type="button"
+        aria-label="Next slide"
+
+        class="absolute top-1/2 right-3 z-20
+               hidden size-11 -translate-y-1/2
+               place-items-center rounded-full
+               bg-white/90 text-brand
+               transition-colors hover:bg-white
+               md:grid"
+
+        (click)="next()">
+
+        <lucide-icon
+          [img]="NextIcon"
+          [size]="24"
+        />
+
+      </button>
+
+
+    
+      <div
+        class="absolute right-0 bottom-5 left-0
+               z-20 flex items-center
+               justify-center gap-3">
+
+        @for (
+          banner of slides();
+          track banner.id;
+          let i = $index
+        ) {
+
+          <button
+            type="button"
+
+            class="grid h-8 min-w-6
+                   place-items-center"
+
+            [attr.aria-label]="
+              'Go to slide ' + (i + 1)
+            "
+
+            [attr.aria-current]="
+              activeIndex() === i ? 'true' : null
+            "
+
+            (click)="goToSlide(i)">
+
+            <span
+
+              class="block h-2 rounded-full
+                     transition-all duration-300"
+
+              [class]="
+                activeIndex() === i
+                  ? 'w-8 bg-white'
+                  : 'w-2 bg-white/50'
+              ">
+
+            </span>
+
+          </button>
+
+        }
+
+
+      
+        @if (autoPlay()) {
+
+          <button
+            type="button"
+
+            class="grid size-9 place-items-center
+                   rounded-full bg-black/30
+                   text-white hover:bg-black/50"
+
+            [attr.aria-label]="
+              isPaused()
+                ? 'Resume automatic rotation'
+                : 'Pause automatic rotation'
+            "
+
+            (click)="togglePause()">
+
+            <lucide-icon
+
+              [img]="
+                isPaused() ? PlayIcon : PauseIcon
+              "
+
+              [size]="16"
+
+            />
+
+          </button>
+
+        }
+
+      </div>
+
+    }
+
+  } @else {
+
+    
+    <div
+      class="grid min-h-[400px]
+             place-items-center bg-soft">
+
+      <p class="text-muted">
+
+        No collections available.
+
+      </p>
+
+    </div>
+
+  }
+
+</section>

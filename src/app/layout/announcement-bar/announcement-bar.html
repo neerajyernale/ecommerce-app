@@ -1,0 +1,42 @@
+<div class="bg-brand text-white">
+    <div class="mx-auto flex min-h-10 max-w-store items-center justify-center gap-2">
+
+        <button
+        type="button"
+        aria-label="Previous announcement"
+         class="p-1 transition-opacity hover:opacity-60
+         focus-visible:outline-white"
+      (click)="previous()">
+       &#10094;
+      </button>
+      <p class="text-center text-xs font-medium sm:text-sm">
+        {{currentAnnouncement()}}
+      </p>
+       <button
+      type="button"
+      aria-label="Next announcement"
+      class="p-1 transition-opacity hover:opacity-60
+             focus-visible:outline-white"
+      (click)="next()">
+
+      &#10095;
+
+    </button>
+             <button
+      type="button"
+      class="p-1 text-xs hover:opacity-60
+             focus-visible:outline-white"
+      [attr.aria-label]="
+        ispaused() ? 'Resume rotation' : 'Pause rotation'
+      "
+      (click)="togglePause()">
+
+      @if (ispaused()) {
+        Play
+      } @else {
+        Pause
+      }
+
+    </button>
+    </div>
+</div> 
