@@ -47,7 +47,7 @@
               [src]="getImage(product)"
               [alt]="product.product_name"
               loading="lazy"
-              (error)="$any($event.target).hidden = true" />
+              (error)="handleImageError($event)" />
           </div>
 
           <p class="category">{{ getCategory(product) }}</p>

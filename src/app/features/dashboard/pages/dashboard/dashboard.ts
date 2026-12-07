@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { environment } from '../../../../../environments/environment';
 import { ProductService } from '../../../../core/services/product';
 import { Product } from '../../models/product.model';
 
@@ -69,7 +70,27 @@ export class Dashboard implements OnInit {
   }
 
   getImage(product: Product): string {
-    return product.image?.[0] || '';
+    const image = product.image?.[0]?.trim();
+
+    if (!image) return '';
+
+    try {
+      const url = new URL(image, environment.Base_url);
+
+      if (url.protocol === 'http:') {
+        url.protocol = 'https:';
+      }
+
+      return url.protocol === 'https:' ? url.toString() : '';
+    } catch {
+      return '';
+    }
+  }
+
+  handleImageError(event: Event): void {
+    const image = event.target as HTMLImageElement;
+    image.onerror = null;
+    image.src = '/product-placeholder.svg';
   }
 
   addToCart(): void {
